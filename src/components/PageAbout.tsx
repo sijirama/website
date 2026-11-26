@@ -1,17 +1,13 @@
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
-  BadgeCheck,
   BookOpen,
   BriefcaseBusiness,
   Github,
   Twitter,
 } from "lucide-react";
 import { manrope } from "@/lib/fonts";
-import {
-  GITHUB_CONTRIBUTIONS_URL,
-  GITHUB_USERNAME,
-} from "@/lib/site";
+import { GITHUB_CONTRIBUTIONS_URL } from "@/lib/site";
 
 const links = [
   { label: "library", href: "/library", icon: BookOpen },
@@ -40,12 +36,6 @@ const featuredProjects = [
     icon: "/images/ferno-icon-512.png",
   },
   {
-    name: "pico",
-    href: "https://github.com/sijirama/pico",
-    description:
-      "a tiny ml framework in c, built from scratch to learn autograd.",
-  },
-  {
     name: "sonar",
     href: "https://sonar.ng",
     description: "real-time community safety alerts and emergency reporting.",
@@ -56,14 +46,14 @@ const featuredProjects = [
     description: "social annotation for highlights and threaded discussions.",
   },
   {
-    name: "muna",
-    href: "https://onmuna.com",
-    description: "a private-beta general agent assistant for friends.",
+    name: "pico",
+    href: "https://github.com/sijirama/pico",
+    description:
+      "a tiny ml framework in c, built from scratch to learn autograd.",
   },
 ];
 
 const projectMarks: Record<string, { background: string; color: string }> = {
-  muna: { background: "#ffe3ed", color: "#b33d6c" },
   pico: { background: "#dff4ff", color: "#16749b" },
   scholic: { background: "#e1efff", color: "#2667a8" },
   sonar: { background: "#dff7ef", color: "#14795b" },
@@ -154,101 +144,17 @@ function GitHubGraph() {
   );
 }
 
-function currentTime() {
-  return new Intl.DateTimeFormat(undefined, {
-    hour: "numeric",
-    minute: "2-digit",
-    timeZoneName: "short",
-  }).format(new Date());
-}
-
 export default function Landing() {
-  const [time, setTime] = useState(currentTime);
-
-  useEffect(() => {
-    const interval = window.setInterval(() => setTime(currentTime()), 60_000);
-    return () => window.clearInterval(interval);
-  }, []);
-
   return (
     <section
-      className={`w-full text-zinc-900 ${manrope.className} text-sm leading-relaxed`}
+      className={`origin-top w-full scale-[0.93] text-zinc-900 ${manrope.className} text-sm leading-relaxed`}
     >
       <div className="w-full space-y-6">
-        <div className="space-y-3">
-          <div
-            className="h-44 w-full md:h-52"
-            aria-hidden="true"
-          />
-          <nav
-            className="flex items-center justify-end gap-1.5"
-            aria-label="Primary navigation"
-          >
-            {links.map(({ label, href, icon: Icon, external }) => (
-              <a
-                key={label}
-                href={href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noreferrer" : undefined}
-                className="group inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950"
-              >
-                <Icon
-                  className="h-3.5 w-3.5 text-zinc-400 transition-colors group-hover:text-zinc-700"
-                  aria-hidden="true"
-                />
-                {label}
-              </a>
-            ))}
-          </nav>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <img
-            src="/images/landing.jpeg"
-            alt="Oluwasijibomi"
-            className="h-14 w-14 rounded-xl border border-zinc-200 object-cover"
-          />
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <h1 className="text-lg font-semibold leading-tight text-zinc-950">
-                Oluwasijibomi
-              </h1>
-              <BadgeCheck
-                className="h-4 w-4 fill-sky-500 text-white"
-                aria-label="verified"
-              />
-            </div>
-            <p className="text-sm text-zinc-500">fullstack software engineer</p>
-          </div>
-        </div>
-
-        <div className="flex w-full items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-600">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.12)]" />
-            <span className="font-medium text-zinc-800">Open to work</span>
-            <span className="text-zinc-300">·</span>
-            <span>{time}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            {socials.map(({ label, href, icon: Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={label}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950"
-              >
-                <Icon className="h-4 w-4" aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-        </div>
-
         <div className="space-y-3 text-[15px] leading-[1.55] text-zinc-600">
           <p>
-            i work across the fullstack, but i prefer backend work: business
-            logic, infrastructure, and the systems underneath the product.
+            hey, you can call me siji. i work across the fullstack, but i
+            prefer backend work: business logic, infrastructure, and the
+            systems underneath the product.
           </p>
           <p>
             lately, most of my spare time has been going into math, ai/ml, and
@@ -265,14 +171,6 @@ export default function Landing() {
                 {String(featuredProjects.length).padStart(2, "0")}
               </span>
             </p>
-            <a
-              href="https://useferno.com"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 transition-colors hover:text-zinc-950"
-            >
-              featured <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-            </a>
           </div>
           <ul className="space-y-3">
             {featuredProjects.map((project) => (
@@ -289,7 +187,7 @@ export default function Landing() {
                     <img
                       src={project.icon}
                       alt=""
-                      className="h-full w-full rounded-xl object-cover"
+                      className="h-[85%] w-[85%] rounded-lg object-cover"
                     />
                   ) : (
                     project.name.slice(0, 2).toUpperCase()
@@ -317,31 +215,42 @@ export default function Landing() {
           </ul>
         </section>
 
-        <section
-          className="space-y-4 pt-4"
-          aria-labelledby="github-contributions"
+        <nav
+          className="flex items-center justify-end gap-1.5"
+          aria-label="Primary navigation"
         >
-          <div className="flex items-center justify-between text-xs text-zinc-500">
-            <p id="github-contributions">github</p>
+          {links.map(({ label, href, icon: Icon, external }) => (
             <a
-              href={`https://github.com/${GITHUB_USERNAME}`}
+              key={label}
+              href={href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noreferrer" : undefined}
+              className="group inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950"
+            >
+              <Icon
+                className="h-3.5 w-3.5 text-zinc-400 transition-colors group-hover:text-zinc-700"
+                aria-hidden="true"
+              />
+              {label}
+            </a>
+          ))}
+          {socials.map(({ label, href, icon: Icon }) => (
+            <a
+              key={label}
+              href={href}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 transition-colors hover:text-zinc-950"
+              aria-label={label}
+              className="group inline-flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950"
             >
-              @{GITHUB_USERNAME}{" "}
-              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              <Icon
+                className="h-3.5 w-3.5 text-zinc-400 transition-colors group-hover:text-zinc-700"
+                aria-hidden="true"
+              />
             </a>
-          </div>
-          <a
-            href={`https://github.com/${GITHUB_USERNAME}`}
-            target="_blank"
-            rel="noreferrer"
-            className="block transition-colors hover:border-zinc-300"
-          >
-            <GitHubGraph />
-          </a>
-        </section>
+          ))}
+        </nav>
+
       </div>
     </section>
   );
