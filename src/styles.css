@@ -10,6 +10,10 @@ html {
     overflow-x: hidden;
 }
 
+#root {
+    zoom: 0.9;
+}
+
 ::-webkit-scrollbar {
     width: 0;
     /* Remove scrollbar space */
@@ -106,6 +110,7 @@ html {
 }
 
 @layer utilities {
+    .font-times-new-roman { font-family: "Times New Roman", Times, serif; }
     .font-geist { font-family: "Geist Variable", "Geist Fallback", system-ui, arial, sans-serif; }
     .font-dm-sans { font-family: "DM Sans", sans-serif; }
     .font-caveat { font-family: Caveat, cursive; }

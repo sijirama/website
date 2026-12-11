@@ -9,23 +9,23 @@ export const projects: Project[] = [
   {
     name: "ferno",
     href: "https://useferno.com",
-    description: "product analytics for finding problems and patterns.",
+    description: "agentic product analytics for finding problems and patterns across your users and product.",
     icon: "/images/ferno-icon-512.png",
   },
   {
     name: "sonar",
     href: "https://sonar.ng",
-    description: "real-time community safety alerts.",
+    description: "real-time community safety alerts and emergency reporting for local communities.",
   },
   {
     name: "scholic",
     href: "https://scholic.com",
-    description: "social annotation for highlights and discussion.",
+    description: "social annotation for highlighting pages and starting threaded discussions with others.",
   },
   {
     name: "pico",
     href: "https://github.com/sijirama/pico",
-    description: "a tiny C ML framework built from scratch to learn autograd.",
+    description: "a tiny ML framework in C, built from scratch to understand tensors and reverse-mode autograd.",
   },
 ];
 
