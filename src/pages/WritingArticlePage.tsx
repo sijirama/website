@@ -23,7 +23,7 @@ export default function WritingArticlePage() {
       window.clearTimeout(timeout);
     };
   }, [article]);
-  if (!article) return <Navigate to="/writing" replace />;
+  if (!article) return <Navigate to="/" replace />;
   if (!post && timedOut) return <main className="grid min-h-svh place-items-center bg-white px-6 text-center">
     <div className="space-y-4">
       <p className="text-sm text-zinc-600">this article is taking a while to load.</p>

@@ -4,8 +4,7 @@ import { models } from "@/data/models";
 import { homepageArticles } from "@/data/writing";
 
 const links = [
-  { label: "writing", href: "/writing" },
-  { label: "portfolio", href: "https://flowcv.com/resume/qjwdae4u1j", external: true },
+  { label: "resume", href: "https://flowcv.com/resume/qjwdae4u1j", external: true },
 ];
 const socials = [
   { label: "github", href: "https://github.com/sijirama" },
