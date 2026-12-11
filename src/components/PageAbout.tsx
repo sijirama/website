@@ -1,257 +1,38 @@
-import { useEffect, useState } from "react";
-import {
-  ArrowUpRight,
-  BookOpen,
-  BriefcaseBusiness,
-  Github,
-  Twitter,
-} from "lucide-react";
+import { BookOpen, BriefcaseBusiness, Github, Twitter } from "lucide-react";
+import { Link } from "react-router-dom";
 import { manrope } from "@/lib/fonts";
-import { GITHUB_CONTRIBUTIONS_URL } from "@/lib/site";
+import { projects, projectMarks } from "@/data/projects";
+import { models } from "@/data/models";
+import { homepageArticles } from "@/data/writing";
 
 const links = [
-  { label: "library", href: "/library", icon: BookOpen },
-  {
-    label: "portfolio",
-    href: "https://flowcv.com/resume/qjwdae4u1j",
-    icon: BriefcaseBusiness,
-    external: true,
-  },
+  { label: "writing", href: "/writing", icon: BookOpen },
+  { label: "portfolio", href: "https://flowcv.com/resume/qjwdae4u1j", icon: BriefcaseBusiness, external: true },
 ];
-
 const socials = [
   { label: "github", href: "https://github.com/sijirama", icon: Github },
-  {
-    label: "twitter",
-    href: "https://twitter.com/oluwasijirama",
-    icon: Twitter,
-  },
+  { label: "twitter", href: "https://twitter.com/oluwasijirama", icon: Twitter },
 ];
 
-const featuredProjects = [
-  {
-    name: "ferno",
-    href: "https://useferno.com",
-    description: "agentic product analytics for finding problems and patterns.",
-    icon: "/images/ferno-icon-512.png",
-  },
-  {
-    name: "sonar",
-    href: "https://sonar.ng",
-    description: "real-time community safety alerts and emergency reporting.",
-  },
-  {
-    name: "scholic",
-    href: "https://scholic.com",
-    description: "social annotation for highlights and threaded discussions.",
-  },
-  {
-    name: "pico",
-    href: "https://github.com/sijirama/pico",
-    description:
-      "a tiny ml framework in c, built from scratch to learn autograd.",
-  },
-];
-
-const projectMarks: Record<string, { background: string; color: string }> = {
-  pico: { background: "#dff4ff", color: "#16749b" },
-  scholic: { background: "#e1efff", color: "#2667a8" },
-  sonar: { background: "#dff7ef", color: "#14795b" },
-  ferno: { background: "#ffe4d7", color: "#a74922" },
-};
-
-type Contribution = { date: string; count: number; level: number };
-
-function GitHubGraph() {
-  const [contributions, setContributions] = useState<Contribution[]>([]);
-  const [total, setTotal] = useState(0);
-
-  useEffect(() => {
-    fetch(GITHUB_CONTRIBUTIONS_URL)
-      .then((response) => response.json())
-      .then((data) => {
-        setContributions(data.contributions ?? []);
-        setTotal(data.total?.["2026"] ?? 0);
-      })
-      .catch(() => {
-        setContributions([]);
-      });
-  }, []);
-
-  const visibleContributions = contributions.filter(
-    (contribution) =>
-      contribution.date <= new Date().toISOString().slice(0, 10),
-  );
-  const weeks = [];
-  for (let index = 0; index < visibleContributions.length; index += 7) {
-    weeks.push(visibleContributions.slice(index, index + 7));
-  }
-
-  return (
-    <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 p-4">
-      <div className="mb-4 flex items-center justify-between text-xs text-zinc-500">
-        <span className="inline-flex items-center gap-1.5 font-medium text-zinc-700">
-          <Github className="h-3.5 w-3.5" /> contributions
-        </span>
-        <span>{total.toLocaleString()} contributions in 2026</span>
-      </div>
-      {weeks.length > 0 ? (
-        <div
-          className="grid grid-flow-col grid-rows-7 gap-1 pb-1"
-          style={{
-            gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
-          }}
-        >
-          {weeks.flatMap((week) =>
-            Array.from({ length: 7 }, (_, day) => {
-              const contribution = week[day];
-              return (
-                <span
-                  key={contribution?.date ?? `${week[0]?.date}-${day}`}
-                  title={
-                    contribution
-                      ? `${contribution.count} contributions on ${contribution.date}`
-                      : undefined
-                  }
-                  className={`aspect-square w-full rounded-[3px] ${
-                    contribution?.level === 4
-                      ? "bg-emerald-700"
-                      : contribution?.level === 3
-                        ? "bg-emerald-500"
-                        : contribution?.level === 2
-                          ? "bg-emerald-300"
-                          : contribution?.level === 1
-                            ? "bg-emerald-100"
-                            : "bg-zinc-200"
-                  }`}
-                />
-              );
-            }),
-          )}
-        </div>
-      ) : (
-        <div className="h-[82px] animate-pulse rounded-lg bg-zinc-200/70" />
-      )}
-      <div className="mt-3 flex justify-between text-[10px] text-zinc-400">
-        <span>Jan</span>
-        <span>
-          {new Intl.DateTimeFormat(undefined, { month: "short" }).format(
-            new Date(),
-          )}
-        </span>
-      </div>
-    </div>
-  );
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return <p className="text-xs text-zinc-500">{children}</p>;
 }
 
 export default function Landing() {
-  return (
-    <section
-      className={`origin-top w-full scale-[0.93] text-zinc-900 ${manrope.className} text-sm leading-relaxed`}
-    >
-      <div className="w-full space-y-6">
-        <div className="space-y-3 text-[15px] leading-[1.55] text-zinc-600">
-          <p>
-            hey, you can call me siji. i work across the fullstack, but i
-            prefer backend work: business logic, infrastructure, and the
-            systems underneath the product.
-          </p>
-          <p>
-            lately, most of my spare time has been going into math, ai/ml, and
-            research-y engineering: reading papers, building small systems, and
-            trying to move closer to that kind of work.
-          </p>
-        </div>
-
-        <section className="space-y-4 pt-2" aria-labelledby="featured-projects">
-          <div className="flex items-center justify-between text-xs text-zinc-500">
-            <p id="featured-projects">
-              work <span className="ml-1 text-zinc-300">/</span>{" "}
-              <span className="ml-1 tabular-nums">
-                {String(featuredProjects.length).padStart(2, "0")}
-              </span>
-            </p>
-          </div>
-          <ul className="space-y-3">
-            {featuredProjects.map((project) => (
-              <li
-                key={project.name}
-                className="group flex items-center gap-3 text-sm text-zinc-600"
-              >
-                <span
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-[10px] font-bold tracking-tight transition-transform duration-200 group-hover:scale-[1.04]"
-                  style={projectMarks[project.name]}
-                  aria-hidden="true"
-                >
-                  {"icon" in project && project.icon ? (
-                    <img
-                      src={project.icon}
-                      alt=""
-                      className="h-[85%] w-[85%] rounded-lg object-cover"
-                    />
-                  ) : (
-                    project.name.slice(0, 2).toUpperCase()
-                  )}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block font-medium text-zinc-950 transition-colors hover:text-orange-800"
-                  >
-                    {project.name}
-                  </a>
-                  <span className="block line-clamp-2 text-[13px] leading-5 text-zinc-500">
-                    {project.description}
-                  </span>
-                </span>
-                <ArrowUpRight
-                  className="h-4 w-4 shrink-0 text-zinc-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-950"
-                  aria-hidden="true"
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <nav
-          className="flex items-center justify-end gap-1.5"
-          aria-label="Primary navigation"
-        >
-          {links.map(({ label, href, icon: Icon, external }) => (
-            <a
-              key={label}
-              href={href}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noreferrer" : undefined}
-              className="group inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950"
-            >
-              <Icon
-                className="h-3.5 w-3.5 text-zinc-400 transition-colors group-hover:text-zinc-700"
-                aria-hidden="true"
-              />
-              {label}
-            </a>
-          ))}
-          {socials.map(({ label, href, icon: Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={label}
-              className="group inline-flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950"
-            >
-              <Icon
-                className="h-3.5 w-3.5 text-zinc-400 transition-colors group-hover:text-zinc-700"
-                aria-hidden="true"
-              />
-            </a>
-          ))}
-        </nav>
-
+  return <section className={`w-full text-zinc-900 ${manrope.className} text-sm leading-relaxed`}>
+    <div className="grid w-full gap-12 md:grid-cols-2 md:gap-16">
+      <div className="space-y-6 self-start">
+      <nav className="flex w-full items-center justify-end gap-1" aria-label="Primary navigation">{links.map(({ label, href, icon: Icon, external }) => <a key={label} href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined} className="group inline-flex shrink-0 items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] text-zinc-600 hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950"><Icon className="size-3 shrink-0 text-zinc-400" aria-hidden="true" />{label}</a>)}{socials.map(({ label, href, icon: Icon }) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="group inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 text-zinc-500 hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950"><Icon className="size-3 text-zinc-400" aria-hidden="true" /></a>)}</nav>
+      <div className="space-y-3 text-[15px] leading-[1.55] text-zinc-700">
+        <p>hey, you can call me siji. i work across the fullstack, but i prefer backend work: business logic, infrastructure, and the systems underneath the product.</p>
+        <p>lately, most of my spare time has been going into math, ai/ml, and research-y engineering: reading papers, building small systems, and trying to move closer to that kind of work.</p>
       </div>
-    </section>
-  );
+      </div>
+      <div className="space-y-8">
+        <section className="space-y-4" aria-labelledby="projects"><SectionLabel><span id="projects">work</span> <span className="ml-1 text-zinc-300">/</span> <span className="ml-1">{String(projects.length).padStart(2, "0")}</span></SectionLabel><ul className="space-y-4">{projects.map((project) => <li key={project.name} className="group flex items-start gap-2.5"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[9px] font-bold" style={projectMarks[project.name]}>{project.icon ? <img src={project.icon} alt="" className="h-[74%] w-[74%] rounded-md object-cover" /> : project.name.slice(0, 2).toUpperCase()}</span><span className="min-w-0 flex-1"><a href={project.href} target="_blank" rel="noreferrer" className="block text-[13px] font-medium leading-5 text-zinc-950 hover:text-orange-800">{project.name}</a><span className="block text-[11px] leading-4 text-zinc-400">{project.description}</span></span></li>)}</ul></section>
+        <section className="space-y-4" aria-labelledby="models"><SectionLabel><span id="models">models</span> <span className="ml-1 text-zinc-300">/</span> <span className="ml-1">{String(models.length).padStart(2, "0")}</span></SectionLabel><ul className="space-y-4">{models.map((model) => <li key={model.name} className="group"><a href={model.huggingface} target="_blank" rel="noreferrer" className="block"><span className="block text-[13px] font-medium leading-5 text-zinc-950 group-hover:text-sky-700">{model.name}</span><span className="mt-1 block text-[11px] leading-4 text-zinc-400">{model.description}</span></a></li>)}</ul></section>
+        <section className="space-y-4" aria-labelledby="writing"><SectionLabel><span id="writing">writing</span> <span className="ml-1 text-zinc-300">/</span> <span className="ml-1">{String(homepageArticles.length).padStart(2, "0")}</span></SectionLabel><ul className="space-y-4">{homepageArticles.map((article) => <li key={article.slug} className="group"><Link to={`/writing/${article.slug}`} className="block"><span className="block text-[13px] font-medium leading-5 text-zinc-950 group-hover:text-pink-600">{article.title}</span><span className="mt-1 block text-[11px] leading-4 text-zinc-400">{article.description}</span></Link></li>)}</ul></section>
+      </div>
+    </div>
+  </section>;
 }

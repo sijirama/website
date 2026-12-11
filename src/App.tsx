@@ -1,7 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Home from "@/pages/HomePage";
-import LibraryPage from "@/pages/LibraryPage";
-import LibraryNotePage from "@/pages/LibraryNotePage";
+import WritingPage from "@/pages/WritingPage";
+import WritingArticlePage from "@/pages/WritingArticlePage";
 
 function PortfolioRedirect() {
   window.location.replace("https://flowcv.com/resume/qjwdae4u1j");
@@ -12,8 +12,8 @@ export default function App() {
   return <BrowserRouter><Routes>
     <Route path="/" element={<Home />} />
     <Route path="/portfolio" element={<PortfolioRedirect />} />
-    <Route path="/library" element={<LibraryPage />} />
-    <Route path="/library/*" element={<LibraryNotePage />} />
+    <Route path="/writing" element={<WritingPage />} />
+    <Route path="/writing/:slug" element={<WritingArticlePage />} />
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes></BrowserRouter>;
 }
